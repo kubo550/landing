@@ -10,6 +10,18 @@
       "title": "Gabinet i kontakt",
       "questions": [
         {
+          "id": "goal",
+          "type": "single",
+          "text": "Co jest dla Ciebie najważniejsze w tej stronie?",
+          "hint": "Od tego zależy, co pokażę na samej górze i do czego będzie prowadził główny przycisk.",
+          "options": [
+            "Żeby trafiali do mnie nowi pacjenci",
+            "Żeby osoby z polecenia mogły sprawdzić, kim jestem",
+            "Żeby obecni pacjenci łatwo znaleźli informacje (adres, ceny, kontakt)"
+          ],
+          "placeholder": "Coś innego…"
+        },
+        {
           "id": "format",
           "type": "single",
           "text": "Gdzie przyjmujesz pacjentów?",
@@ -38,7 +50,7 @@
           "id": "contactForm",
           "type": "single",
           "text": "Czy na stronie ma być formularz kontaktowy?",
-          "hint": "Pacjent wpisuje imię, telefon lub e-mail i krótką wiadomość, a Ty dostajesz to mailem. Dla wielu osób napisanie jest łatwiejsze niż telefon, szczególnie przy pierwszym kontakcie z psychologiem.",
+          "hint": "Pacjent wpisuje imię, telefon lub e-mail i krótką wiadomość, a Ty dostajesz to mailem. Dla wielu osób napisanie jest łatwiejsze niż telefon, szczególnie przy pierwszym kontakcie z psychologiem.\n\nFormularz służy do umówienia się, nie do opisywania problemu. Dopiszę to przy formularzu na stronie, żeby nikt nie wysyłał w nim informacji o swoim zdrowiu.",
           "options": [
             "Tak",
             "Nie, wystarczy telefon i e-mail"
