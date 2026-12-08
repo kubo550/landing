@@ -457,5 +457,33 @@
     "switchLabel": "Change language",
     "pl": "Polski",
     "en": "English"
+  },
+  "brief": {
+    "metaTitle": "Project brief",
+    "pageOf": "Page {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "send": "Submit",
+    "sending": "Sending…",
+    "sentTitle": "Answers sent",
+    "sentBefore": "Your answers were already sent. If you change anything, submit them again.",
+    "editAnswers": "Edit answers",
+    "other": "Other:",
+    "clear": "Clear selection",
+    "required": "This question is required.",
+    "requiredNote": "* required question",
+    "invalid": "Check that the answer has the right format.",
+    "autosave": "Answers save automatically in this browser.",
+    "textPlaceholder": "Your answer",
+    "error": "Sending failed. Copy your answers and e-mail them to {email}.",
+    "helpOff": "Advise me",
+    "helpOn": "To discuss",
+    "helpMarker": "TO DISCUSS",
+    "helpSummary": "To discuss",
+    "recommended": "Recommended",
+    "recommendedNote": "Based on my experience, I think this is a good idea in your case.",
+    "copy": "Copy answers",
+    "copied": "Copied",
+    "empty": "(no answer)"
   }
 }

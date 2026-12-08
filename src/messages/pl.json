@@ -457,5 +457,33 @@
     "switchLabel": "Zmień język",
     "pl": "Polski",
     "en": "English"
+  },
+  "brief": {
+    "metaTitle": "Brief projektu",
+    "pageOf": "Strona {current} z {total}",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "send": "Wyślij",
+    "sending": "Wysyłanie…",
+    "sentTitle": "Odpowiedzi wysłane",
+    "sentBefore": "Odpowiedzi zostały już wysłane. Jeśli coś zmienisz, wyślij je jeszcze raz.",
+    "editAnswers": "Edytuj odpowiedzi",
+    "other": "Inne:",
+    "clear": "Wyczyść wybór",
+    "required": "To pytanie jest wymagane.",
+    "requiredNote": "* pytanie obowiązkowe",
+    "invalid": "Sprawdź, czy odpowiedź ma poprawny format.",
+    "autosave": "Odpowiedzi zapisują się automatycznie w tej przeglądarce.",
+    "textPlaceholder": "Twoja odpowiedź",
+    "error": "Nie udało się wysłać. Skopiuj odpowiedzi i wyślij je mailem na {email}.",
+    "helpOff": "Doradź mi",
+    "helpOn": "Do omówienia",
+    "helpMarker": "DO OMÓWIENIA",
+    "helpSummary": "Do omówienia",
+    "recommended": "Polecam",
+    "recommendedNote": "Na podstawie mojego doświadczenia uważam, że w Twoim przypadku to dobry pomysł.",
+    "copy": "Kopiuj odpowiedzi",
+    "copied": "Skopiowano",
+    "empty": "(brak odpowiedzi)"
   }
 }

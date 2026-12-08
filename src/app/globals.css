@@ -163,6 +163,27 @@
   }
 }
 
+/* Client brief pages (/brief/<slug>): plain form look, no aurora, grain or spotlight. */
+body:has(.brief-page) {
+  background-color: #eef1f4;
+  color-scheme: light;
+}
+.brief-page {
+  --brief-ink: #202124;
+  --brief-text: #3c4043;
+  --brief-muted: #5f6368;
+  --brief-faint: #80868b;
+  --brief-line: #dadce0;
+  --brief-error: #d93025;
+  --brief-hover: #f1f3f4;
+  --brief-hover-soft: #f8f9fa;
+}
+body:has(.brief-page)::before,
+body:has(.brief-page)::after,
+body:has(.brief-page) [data-spotlight] {
+  display: none;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client brief",
+  "description": "One file per client in src/content/briefs/. The file name (without .json) is the URL: /brief/<file-name>.",
+  "type": "object",
+  "required": ["client", "title", "intro", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "locale": { "enum": ["pl", "en"], "default": "pl", "description": "Language of the questions. Buttons and messages follow it." },
+    "client": { "type": "string", "description": "Client name, used in the e-mail subject." },
+    "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Header bar and button colour. Default #0a84ff." },
+    "title": { "type": "string", "description": "Form title in the header card." },
+    "intro": { "type": "string", "description": "Text under the title: what this is and how to fill it in. Line breaks are kept." },
+    "outro": { "type": "string", "description": "Shown on the last page above the send button, and after sending." },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One screen each, with Back / Next between them.",
+      "items": { "$ref": "#/definitions/page" }
+    }
+  },
+  "definitions": {
+    "page": {
+      "type": "object",
+      "required": ["title", "questions"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/question" } }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "type", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$", "description": "Unique key, used in saved answers and showIf." },
+        "type": {
+          "enum": ["text", "textarea", "single", "multi", "email", "tel", "url", "number", "date"],
+          "description": "single: radio list. multi: checkbox list. Others: one input."
+        },
+        "text": { "type": "string", "description": "The question." },
+        "hint": { "type": "string", "description": "Helper text under the question. Line breaks are kept." },
+        "options": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "Required for single and multi." },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "single/multi: one image per option, same order, e.g. /briefs/<slug>/a.jpg (file in public/). Shown as picture cards." },
+        "recommended": { "type": "array", "items": { "type": "string" }, "description": "single/multi: options (exact text) shown with a 'recommended' icon and tooltip." },
+        "recommendedNote": { "type": "string", "description": "Tooltip text for the recommended options. Default from translations." },
+        "allowOther": { "type": "boolean", "default": true, "description": "single/multi: add an 'Other:' free-text field." },
+        "placeholder": { "type": "string" },
+        "required": { "type": "boolean", "default": false },
+        "showIf": {
+          "type": "object",
+          "description": "Ask only when an earlier answer matches.",
+          "required": ["id"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string" },
+            "includes": { "type": "array", "items": { "type": "string" }, "description": "Show if any of these options was picked." },
+            "excludes": { "type": "array", "items": { "type": "string" }, "description": "Hide if any of these options was picked." }
+          }
+        }
+      }
+    }
+  }
+}

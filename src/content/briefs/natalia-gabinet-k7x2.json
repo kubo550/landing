@@ -1,0 +1,322 @@
+{
+  "$schema": "../brief.schema.json",
+  "client": "Natalia, gabinet psychologiczny",
+  "accent": "#4f7d6f",
+  "title": "Strona gabinetu: kilka pytań na start",
+  "intro": "Zanim zacznę, chcę ustalić, co dokładnie ma się znaleźć na stronie, czym mam się zająć po stronie technicznej i jak strona ma wyglądać. To 4 krótkie strony, ok. 10 minut, plus tyle, ile zechcesz napisać o sobie. Odpowiedzi trafiają tylko do mnie.\n\nCzęść rzeczy, o które pytam, to dodatki do podstawowej strony. Jeśli wybierzesz kilka z nich, dostaniesz na nie rabat.\n\nJeśli czegoś nie wiesz albo chcesz, żebym coś wyjaśnił, kliknij „Doradź mi” przy pytaniu. Omówimy to razem. Możesz przerwać i wrócić później.",
+  "outro": "Dzięki! Na tej podstawie przygotuję wycenę i pierwszy projekt, a potem się odezwę.",
+  "pages": [
+    {
+      "title": "Gabinet i kontakt",
+      "questions": [
+        {
+          "id": "format",
+          "type": "single",
+          "text": "Gdzie przyjmujesz pacjentów?",
+          "options": [
+            "W gabinecie i online",
+            "Tylko w gabinecie",
+            "Tylko online"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "address",
+          "type": "text",
+          "text": "Adres gabinetu",
+          "hint": "Pokażę go na stronie razem z mapką dojazdu.",
+          "placeholder": "Ulica, numer, miasto",
+          "showIf": {
+            "id": "format",
+            "includes": [
+              "W gabinecie i online",
+              "Tylko w gabinecie"
+            ]
+          }
+        },
+        {
+          "id": "contactForm",
+          "type": "single",
+          "text": "Czy na stronie ma być formularz kontaktowy?",
+          "hint": "Pacjent wpisuje imię, telefon lub e-mail i krótką wiadomość, a Ty dostajesz to mailem. Dla wielu osób napisanie jest łatwiejsze niż telefon, szczególnie przy pierwszym kontakcie z psychologiem.",
+          "options": [
+            "Tak",
+            "Nie, wystarczy telefon i e-mail"
+          ],
+          "allowOther": false,
+          "recommended": [
+            "Tak"
+          ],
+          "recommendedNote": "Na podstawie mojego doświadczenia uważam, że w Twoim przypadku to dobry pomysł: to najprostszy sposób, żeby nie tracić osób, które nie odważą się zadzwonić."
+        },
+        {
+          "id": "booking",
+          "type": "single",
+          "text": "Czy pacjenci mają móc sami zarezerwować termin online?",
+          "hint": "Np. przycisk, który otwiera kalendarz z wolnymi terminami.",
+          "options": [
+            "Tak, mam już konto na ZnanyLekarz lub podobnym",
+            "Tak, ale nie mam jeszcze takiego systemu",
+            "Nie, terminy ustalam sama"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "bookingLink",
+          "type": "url",
+          "text": "Link do Twojego profilu z rezerwacją",
+          "placeholder": "https://www.znanylekarz.pl/…",
+          "showIf": {
+            "id": "booking",
+            "includes": [
+              "Tak, mam już konto na ZnanyLekarz lub podobnym"
+            ]
+          }
+        },
+        {
+          "id": "extras",
+          "type": "multi",
+          "text": "Co jeszcze ma się znaleźć na stronie?",
+          "options": [
+            "Cennik",
+            "Najczęstsze pytania (FAQ)",
+            "Linki do social mediów",
+            "Blog lub artykuły",
+            "Wersja po angielsku"
+          ],
+          "placeholder": "Coś innego…"
+        },
+        {
+          "id": "socialLinks",
+          "type": "textarea",
+          "text": "Linki do Twoich profili w social mediach",
+          "placeholder": "np. instagram.com/…",
+          "showIf": {
+            "id": "extras",
+            "includes": [
+              "Linki do social mediów"
+            ]
+          }
+        },
+        {
+          "id": "editing",
+          "type": "single",
+          "text": "Jak chcesz zmieniać treści po starcie strony, np. ceny albo godziny?",
+          "options": [
+            "Napiszę Ci, co zmienić, a Ty to poprawisz",
+            "Chcę mieć panel i zmieniać sama"
+          ],
+          "allowOther": false
+        }
+      ]
+    },
+    {
+      "title": "Domena, e-mail i Google",
+      "questions": [
+        {
+          "id": "domain",
+          "type": "single",
+          "text": "Czy masz już domenę (adres strony)?",
+          "hint": "Domena to adres, który ludzie wpisują w przeglądarce albo widzą w Google, np. natalia-psycholog.pl. Jest potrzebna, żeby strona była dostępna pod własną, łatwą do zapamiętania nazwą.\n\nKosztuje zwykle około 150 zł rocznie. Jeśli się tym zajmę, poszukam najtańszej sensownej opcji.",
+          "options": [
+            "Mam już domenę",
+            "Nie mam, zajmij się tym",
+            "Nie mam, kupię sama"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "domainCurrent",
+          "type": "text",
+          "text": "Jaka to domena i gdzie została kupiona (jeśli pamiętasz)?",
+          "placeholder": "np. natalia-psycholog.pl, home.pl",
+          "showIf": {
+            "id": "domain",
+            "includes": [
+              "Mam już domenę"
+            ]
+          }
+        },
+        {
+          "id": "domainIdeas",
+          "type": "text",
+          "text": "Masz pomysł na adres?",
+          "hint": "Może być imię i nazwisko, nazwa gabinetu albo zawód z miastem. Sprawdzę, które są wolne.",
+          "placeholder": "np. natalia-psycholog.pl",
+          "showIf": {
+            "id": "domain",
+            "includes": [
+              "Nie mam, zajmij się tym",
+              "Nie mam, kupię sama"
+            ]
+          }
+        },
+        {
+          "id": "email",
+          "type": "single",
+          "text": "Czy chcesz adres e-mail w tej domenie?",
+          "hint": "Np. kontakt@natalia-psycholog.pl zamiast adresu na wp.pl. Wygląda profesjonalniej, pacjenci od razu widzą, że piszą do gabinetu, a prywatna skrzynka zostaje prywatna. Mogę go założyć i pomóc ustawić w telefonie.",
+          "options": [
+            "Tak, załóż",
+            "Już mam taki adres",
+            "Nie, zostaję przy obecnym adresie"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "seo",
+          "type": "single",
+          "text": "Czy zależy Ci, żeby strona była wysoko w Google?",
+          "hint": "Większość pacjentów szuka hasłami typu „psycholog” z nazwą miasta albo „terapia lęku online”. Każda moja strona ma podstawową optymalizację. Pakiet SEO idzie dalej: dobór haseł, na które szukają Twoi pacjenci, teksty i opisy pod te hasła, techniczny audyt i dane strukturalne, dzięki którym Google lepiej rozumie, czym się zajmujesz.",
+          "options": [
+            "Tak, chcę pakiet SEO",
+            "Wystarczy podstawowa optymalizacja"
+          ],
+          "allowOther": false,
+          "recommended": [
+            "Tak, chcę pakiet SEO"
+          ],
+          "recommendedNote": "Na podstawie mojego doświadczenia uważam, że w Twoim przypadku to dobry pomysł: większość nowych pacjentów trafia do gabinetu właśnie z Google."
+        },
+        {
+          "id": "googleProfile",
+          "type": "single",
+          "text": "Czy masz wizytówkę gabinetu w Google Maps (Profil Firmy w Google)?",
+          "hint": "To ta karta z adresem, godzinami i opiniami, która pokazuje się obok wyników i na mapie. Przy gabinecie stacjonarnym to często główne źródło pacjentów.",
+          "options": [
+            "Tak",
+            "Nie, pomóż mi ją założyć",
+            "Nie wiem"
+          ],
+          "allowOther": false,
+          "showIf": {
+            "id": "format",
+            "includes": [
+              "W gabinecie i online",
+              "Tylko w gabinecie"
+            ]
+          }
+        },
+        {
+          "id": "analytics",
+          "type": "single",
+          "text": "Chcesz wiedzieć, ile osób odwiedza stronę i jak do niej trafia?",
+          "hint": "Proste statystyki: ile osób odwiedza stronę, skąd na nią trafia i ile osób kliknęło „zadzwoń” albo wysłało formularz. Bez plików cookies i bez baneru ze zgodą, a dane nie pozwalają rozpoznać konkretnej osoby. Osobno z Google dostaniemy hasła, po których ludzie Cię znajdują. Do wszystkiego dostaniesz dostęp.",
+          "options": [
+            "Tak",
+            "Nie"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "privacy",
+          "type": "single",
+          "text": "Czy masz politykę prywatności (RODO), której mam użyć na stronie?",
+          "hint": "Strona, przez którą ktoś może Ci wysłać swoje dane, np. przez formularz, musi mieć politykę prywatności. Jako psycholożka pewnie masz już dokumenty RODO dla pacjentów, więc mogę się na nich oprzeć. Jeśli nie, przygotuję politykę w ramach strony.",
+          "options": [
+            "Mam, podeślę ją",
+            "Nie mam, przygotuj",
+            "Nie wiem"
+          ],
+          "allowOther": false
+        }
+      ]
+    },
+    {
+      "title": "Wygląd",
+      "description": "Trzy wybory z obrazkami. Zaznacz opis pod obrazkiem, który bardziej Ci się podoba. Kliknięcie w obrazek otworzy go w większym rozmiarze.",
+      "questions": [
+        {
+          "id": "layout",
+          "type": "single",
+          "text": "Który układ strony bardziej Ci odpowiada?",
+          "hint": "Patrz tylko na rozmieszczenie elementów. Kolory i krój pisma wybierzesz niżej.",
+          "options": [
+            "A: klasyczny, duży nagłówek i zdjęcie obok",
+            "B: panel z kontaktem zawsze widoczny z boku"
+          ],
+          "images": [
+            "/briefs/natalia-gabinet-k7x2/uklad-a.jpg",
+            "/briefs/natalia-gabinet-k7x2/uklad-b.jpg"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "palette",
+          "type": "single",
+          "text": "Która kolorystyka?",
+          "options": [
+            "Szałwiowa zieleń",
+            "Ciepłe beże z oliwką",
+            "Chłodny błękit",
+            "Granat z musztardą"
+          ],
+          "images": [
+            "/briefs/natalia-gabinet-k7x2/kolory-szalwia.jpg",
+            "/briefs/natalia-gabinet-k7x2/kolory-bez.jpg",
+            "/briefs/natalia-gabinet-k7x2/kolory-blekit.jpg",
+            "/briefs/natalia-gabinet-k7x2/kolory-granat.jpg"
+          ],
+          "placeholder": "Własne kolory, np. lubię róże, nie chcę zieleni"
+        },
+        {
+          "id": "typeface",
+          "type": "single",
+          "text": "Który krój pisma?",
+          "options": [
+            "Szeryfowy: klasyczny, książkowy",
+            "Bezszeryfowy: nowoczesny, prosty"
+          ],
+          "images": [
+            "/briefs/natalia-gabinet-k7x2/font-szeryfowy.jpg",
+            "/briefs/natalia-gabinet-k7x2/font-bezszeryfowy.jpg"
+          ],
+          "allowOther": false
+        },
+        {
+          "id": "photos",
+          "type": "single",
+          "text": "Masz zdjęcia na stronę?",
+          "hint": "Portret buduje zaufanie, szczególnie w tym zawodzie.",
+          "options": [
+            "Mam profesjonalne zdjęcia",
+            "Mam zwykłe zdjęcia, mogą wystarczyć",
+            "Planuję sesję zdjęciową",
+            "Wolę bez swojego zdjęcia"
+          ],
+          "allowOther": false
+        }
+      ]
+    },
+    {
+      "title": "Treści i termin",
+      "questions": [
+        {
+          "id": "about",
+          "type": "textarea",
+          "text": "Opowiedz o sobie i swojej pracy",
+          "hint": "Masz już gotowy tekst „o mnie” albo cennik (np. z profilu na ZnanyLekarz)? Po prostu wklej, wykorzystam.\n\nJeśli nie, napisz swobodnie albo w punktach, a ja przygotuję z tego teksty. Np. wykształcenie i certyfikaty, od kiedy pracujesz, w jakim nurcie, z kim i z czym najczęściej, jak wygląda pierwsza wizyta, ile kosztuje.\n\nMożesz też uzupełnić to później.",
+          "placeholder": "Wklej gotowy tekst albo napisz po swojemu…"
+        },
+        {
+          "id": "deadline",
+          "type": "single",
+          "text": "Do kiedy strona powinna być gotowa?",
+          "options": [
+            "W ciągu 2-3 tygodni",
+            "W ciągu 1-2 miesięcy",
+            "Bez konkretnego terminu"
+          ],
+          "placeholder": "Konkretna data…"
+        },
+        {
+          "id": "anythingElse",
+          "type": "textarea",
+          "text": "Coś jeszcze?",
+          "placeholder": "Twoja odpowiedź",
+          "hint": "Uwagi do wyglądu, linki do stron, które Ci się podobają, pytania, obawy. Możesz pominąć."
+        }
+      ]
+    }
+  ]
+}

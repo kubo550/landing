@@ -45,6 +45,7 @@ export function MouseSpotlight() {
     <div
       ref={ref}
       aria-hidden="true"
+      data-spotlight
       className="pointer-events-none fixed inset-0 [z-index:1]"
       style={{
         background:

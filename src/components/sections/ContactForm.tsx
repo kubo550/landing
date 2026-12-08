@@ -6,12 +6,10 @@ import { ArrowRight, Check } from 'lucide-react';
 
 import { Button } from '../ui/Button';
 import { cn } from '@/lib/cn';
+import { WEB3FORMS_ACCESS_KEY, submitToWeb3Forms } from '@/lib/web3forms';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-// Public access key, safe to ship client-side per web3forms.com.
-const WEB3FORMS_ACCESS_KEY =
-  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? 'd1d87e0c-c9c2-4e71-afd6-d329767c23da';
 
 const inputCls =
   'glass w-full rounded-xl px-3.5 py-2.5 text-sm text-[color:var(--color-fg)] placeholder:text-[color:var(--color-fg-subtle)] transition focus-visible:[border-color:var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--color-accent)]';
@@ -31,12 +29,7 @@ export function ContactForm() {
     const formData = new FormData(form);
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await response.json();
-      if (data.success) {
+      if (await submitToWeb3Forms(formData)) {
         setStatus('success');
         form.reset();
       } else {
